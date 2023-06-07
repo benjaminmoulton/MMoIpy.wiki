@@ -195,8 +195,33 @@ with the following unique properties:
 | `"hollow_radius"` | float | The inner radius of the sphere. | - | optional | 0.0 |
 
 ## Cuboid
+A cuboid component has an input format
+```json
+        "component_name" : {
+            ...general properties...,
+            "type" : "cuboid",
+            "x_length" : ...,
+            "x_hollow_length" : ...,
+            "y_length" : ...,
+            "y_hollow_length" : ...,
+            "z_length" : ...,
+            "z_hollow_length" : ...
+        }
+```
+with the following unique properties:
+| key | type | description | allowable values | required | default value |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| `"x_length"` | float | The length of the cuboid in the *x*-direction. | - | optional | 1.0 |
+| `"x_hollow_length"` | float | The inner length of the cuboid in the *x*-direction. | - | optional | 0.0 |
+| `"y_length"` | float | The length of the cuboid in the *y*-direction. | - | optional | 1.0 |
+| `"y_hollow_length"` | float | The inner length of the cuboid in the *y*-direction. | - | optional | 0.0 |
+| `"z_length"` | float | The length of the cuboid in the *z*-direction. | - | optional | 1.0 |
+| `"z_hollow_length"` | float | The inner length of the cuboid in the *z*-direction. | - | optional | 0.0 |
+
+## Additional Information
 
 ### Units
+As you have probably noticed, there are no units specified in MMoIpy. Thus, it is up to the user to ensure consistency in all dimensional units given the code. For example, use all one length unit, one mass unit, and one time unit. If a rotor is specified with lengths in meters, rotation rate in radians per second, and a mass in kilograms, then the reported mass will be in kilograms, the center of mass in meters, the moments of inertia in kilograms-meters^2, and the angular momentum in kilograms-meters^2/seconds.
 
 ### Mass/Density of Entire System
 A single mass or density can be assigned to the entire system. This is done as
