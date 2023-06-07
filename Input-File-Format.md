@@ -88,7 +88,29 @@ with `"connect_to"` parameters:
 | `"y_offset"` | float | A displacement between the root of each wing from the origin. Only used for wing components. Where only one side of the wing is specified, treated as an addition to the `"dy"` input. | float | optional | 0.0 |
 
 ## Symmetric Airfoil Wing Component
-A symmetric airfoil wing component has the following unique properties
+A symmetric airfoil wing component has an input format
+```json
+        "component_name" : {
+            ...general properties...,
+            "type" : "symmetric_airfoil",
+            "thickness_distribution_coefficients" : ...
+        }
+```
+with the following unique properties:
+| key | type | description | allowable values | required | default value |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| `"thickness_distribution_coefficients"` | string or list of floats | The five airfoil coefficients used to define the symmetric airfoil thickness distribution defined by Abbott and Von Doenhoff (*Theory of Wing Section*, 1959). If "open_trailing_edge" specified, [2.969, -1.260, -3.516, 2.843, -1.015]. If "closed_trailing_edge" specified, [2.969, -1.260, -3.516, 2.843, -1.036]. If "closed_hunsaker" specified, [2.980, -1.320, -3.286, 2.441, -0.815], developed by Hunsaker et. al.( [*Geometric Definition and Ideal Aerodynamic Performance of Parabolic
+Trailing-Edge Flaps*](https://doi.org/10.35840/2631-5009/7526), 2019 ). | "open_trailing_edge", "closed_trailing_edge", "closed_hunsaker", or list of five floats | optional | "open_trailing_edge" |
+
+## Diamond Airfoil Wing Component
+
+## Rotor
+
+## Cylinder
+
+## Sphere
+
+## Cuboid
 
 ### Units
 
