@@ -29,9 +29,47 @@ A JSON file format is used for the input structure. The input structure can be r
             "chord" : 2.75,
             "thickness" : 0.12
         },
+        "sphere" : {
+            "ID" : 2,
+            "type" : "sphere",
+            "connect_to" : {
+                "ID" : 1,
+                "location" : "root",
+                "dx" :  -1.0,
+                "dy" :  0.0,
+                "dz" :  0.5
+            },
+            "mass" : 0.25,
+            "radius" : 0.12,
+            "hollow_radius" : 0.06
+        },
         ...
     }
 }
 ```
 
 ## General Format
+As shown above, the 
+
+### Units
+
+### Mass/Density of Entire System
+A single mass or density can be assigned to the entire system. This is done as
+```json
+{
+    "mass" : 10.0,
+    "components" : {
+    ...
+    }
+}
+```
+or
+```json
+{
+    "density" : 0.5,
+    "components" : {
+    ...
+    }
+}
+```
+If both 'mass` and `density` are given. Note, we do not generally recommend this application of mass or density as it overrides any mass or density properties given for individual components.
