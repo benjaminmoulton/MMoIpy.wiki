@@ -1,1 +1,1 @@
-### [MMoIpy Wiki](https://github.com/benjaminmoulton/MMoIpy/wiki)
+[MMoIpy Wiki](https://github.com/benjaminmoulton/MMoIpy/wiki)
