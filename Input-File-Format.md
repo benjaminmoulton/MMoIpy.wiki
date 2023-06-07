@@ -62,6 +62,8 @@ As shown above, each component in the input file has a format
                 "dz" :  ...,
                 "y_offset" :  ...
             },
+            <mass or density> : ...,
+            "orientation" : ...,
             ...
         }
 ```
@@ -72,6 +74,8 @@ Descriptions for these general parameters are given below:
 | `"ID"` | int | Unique id number for the part. Used to reference components to each other | >=1 | required | none |
 | `"type"` | string | The component type. Used to determine which set of equations to use. | "symmetric_airfoil", "diamond_airfoil", "rotor", "cylinder", "sphere", "cuboid" | required | none |
 | `"connect_to"` | dict | Dictionary of connection parameters. | - | optional | empty |
+| `"mass"` or `"density"` | float | The mass or density of the component. If both mass and density are specified, density is used. | float | required | - |
+| `"orientation"` | list of floats | Orientation of the component as euler angles in degrees, as [phi, theta, psi]. | - | optional | [0.0, 0.0, 0.0] |
 
 with `"connect_to"` parameters:
 | key | type | description | allowable values | required | default value |
@@ -82,6 +86,9 @@ with `"connect_to"` parameters:
 | `"dy"` | float | Shifting positional value for the component coordinate frame origin with respect to the system coordinate frame in the *y*-direction. Positive is to the right. | float | optional | 0.0 |
 | `"dz"` | float | Shifting positional value for the component coordinate frame origin with respect to the system coordinate frame in the *z*-direction. Positive is downward. | float | optional | 0.0 |
 | `"y_offset"` | float | A displacement between the root of each wing from the origin. Only used for wing components. Where only one side of the wing is specified, treated as an addition to the `"dy"` input. | float | optional | 0.0 |
+
+## Symmetric Airfoil Wing Component
+A symmetric airfoil wing component has the following unique properties
 
 ### Units
 
