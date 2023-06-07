@@ -1,1 +1,1 @@
-# link 1
+### [MMoIpy Wiki](https://github.com/benjaminmoulton/MMoIpy/wiki)
