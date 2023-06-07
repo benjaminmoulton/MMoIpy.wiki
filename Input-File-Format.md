@@ -99,8 +99,10 @@ A symmetric airfoil wing component has an input format
 with the following unique properties:
 | key | type | description | allowable values | required | default value |
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| `"thickness_distribution_coefficients"` | string or list of floats | The five airfoil coefficients used to define the symmetric airfoil thickness distribution defined by Abbott and Von Doenhoff (*Theory of Wing Section*, 1959). If "open_trailing_edge" specified, [2.969, -1.260, -3.516, 2.843, -1.015]. If "closed_trailing_edge" specified, [2.969, -1.260, -3.516, 2.843, -1.036]. If "closed_hunsaker" specified, [2.980, -1.320, -3.286, 2.441, -0.815], developed by Hunsaker et. al.( [*Geometric Definition and Ideal Aerodynamic Performance of Parabolic
-Trailing-Edge Flaps*](https://doi.org/10.35840/2631-5009/7526), 2019 ). | "open_trailing_edge", "closed_trailing_edge", "closed_hunsaker", or list of five floats | optional | "open_trailing_edge" |
+| `"thickness_distribution_coefficients"` | string or list of floats | The five airfoil coefficients used to define the symmetric airfoil thickness distribution defined by Abbott and Von Doenhoff (*Theory of Wing Sections*, 1959). If "open_trailing_edge" specified, [2.969, -1.260, -3.516, 2.843, -1.015]. If "closed_trailing_edge" specified, [2.969, -1.260, -3.516, 2.843, -1.036]. If "closed_hunsaker" specified, [2.980, -1.320, -3.286, 2.441, -0.815]. | "open_trailing_edge", "closed_trailing_edge", "closed_hunsaker", or list of five floats | optional | "open_trailing_edge" |
+
+The "hunsaker_closed" terms were developed by Hunsaker et. al. ( [*Geometric Definition and Ideal Aerodynamic Performance of Parabolic
+Trailing Edge Flaps*](https://doi.org/10.35840/2631-5009/7526), 2019 ).
 
 ## Diamond Airfoil Wing Component
 
