@@ -93,16 +93,40 @@ A symmetric airfoil wing component has an input format
         "component_name" : {
             ...general properties...,
             "type" : "symmetric_airfoil",
-            "thickness_distribution_coefficients" : ...
+            "thickness_distribution_coefficients" : ...,
+            "side" : ...,
+            "semispan" : ...,
+            "chord" : ...,
+            "thickness" : ...,
+            "sweep" : ...,
+            "dihedral" : ...
         }
 ```
 with the following unique properties:
 | key | type | description | allowable values | required | default value |
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | `"thickness_distribution_coefficients"` | string or list of floats | The five airfoil coefficients used to define the symmetric airfoil thickness distribution defined by Abbott and Von Doenhoff (*Theory of Wing Sections*, 1959). If "open_trailing_edge" specified, [2.969, -1.260, -3.516, 2.843, -1.015]. If "closed_trailing_edge" specified, [2.969, -1.260, -3.516, 2.843, -1.036]. If "closed_hunsaker" specified, [2.980, -1.320, -3.286, 2.441, -0.815]. | "open_trailing_edge", "closed_trailing_edge", "closed_hunsaker", or list of five floats | optional | "open_trailing_edge" |
+| `"side"` | string | Which side of the wing to include. | "left", "right", or "both" | optional | "right" |
+| `"semispan"` | float | Semispan of the wing.  | float | optional | 1.0 |
+| `"chord"` | float or 2D list of floats | Chord of the wing. | - | optional | 1.0 |
+| `"thickness"` | float or 2D list of floats | Thickness in percent chord of the wing. | - | optional | 0.1 |
+| `"sweep"` | float or 2D list of floats | Shearing quarter-chord sweep of the wing, in degrees. | - | optional | 0.0 |
+| `"dihedral"` | float or 2D list of floats | Dihedral angle of the wing with respect to the system coordinate frame, in degrees. | - | optional | 0.0 |
 
 The "hunsaker_closed" terms were developed by Hunsaker et. al. ( [*Geometric Definition and Ideal Aerodynamic Performance of Parabolic
 Trailing Edge Flaps*](https://doi.org/10.35840/2631-5009/7526), 2019 ).
+
+Those properties that can be specified as a float or a 2D list of floats may be specified as
+```json
+            "property" : [
+                [0.0, <value_at_wing_root>],
+                [<some_span_fraction>, <some_value>],
+                ...
+                [<some_span_fraction>, <some_value>],
+                [1.0, <value_at_wing_tip>]
+            ]
+```
+For more information on this, see the documentation for the USU AeroLab tool MachUpX [here](https://machupx.readthedocs.io/en/latest/creating_input_files.html#:~:text=%E2%80%9Ctwist%E2%80%9D%20%3A%20float%2C%20array,in%20radians.).
 
 ## Diamond Airfoil Wing Component
 
