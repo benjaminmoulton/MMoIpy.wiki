@@ -116,7 +116,7 @@ with the following unique properties:
 The "hunsaker_closed" terms were developed by Hunsaker et. al. ( [*Geometric Definition and Ideal Aerodynamic Performance of Parabolic
 Trailing Edge Flaps*](https://doi.org/10.35840/2631-5009/7526), 2019 ).
 
-Those properties that can be specified as a float or a 2D list of floats may be specified as
+Those properties that can be specified as a float or a 2D list of floats may be specified with the first column as span fractions, and the second column as values at the specified span fraction, as
 ```json
             "property" : [
                 [0.0, <value_at_wing_root>],
@@ -129,6 +129,10 @@ Those properties that can be specified as a float or a 2D list of floats may be 
 For more information on this, see the documentation for the USU AeroLab tool MachUpX [here](https://machupx.readthedocs.io/en/latest/creating_input_files.html#:~:text=%E2%80%9Ctwist%E2%80%9D%20%3A%20float%2C%20array,in%20radians.).
 
 ## Diamond Airfoil Wing Component
+The Diamond airfoil wing component can be specified almost exactly as the symmetric airfoil wing component. The only difference is rather than specifying a `"thickness_distribution_coefficients"` list, you must specify a `"max_thickness_location"`, as:
+| key | type | description | allowable values | required | default value |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| `"max_thickness_location"` | float | Max thickness location of the diamond airfoil in percent chord. | - | optional | 0.5 |
 
 ## Rotor
 
