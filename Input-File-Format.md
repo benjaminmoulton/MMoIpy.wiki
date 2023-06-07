@@ -126,7 +126,7 @@ Those properties that can be specified as a float or a 2D list of floats may be 
                 [1.0, <value_at_wing_tip>]
             ]
 ```
-For more information on this, see the documentation for the USU AeroLab tool MachUpX [here](https://machupx.readthedocs.io/en/latest/creating_input_files.html#:~:text=%E2%80%9Ctwist%E2%80%9D%20%3A%20float%2C%20array,in%20radians.).
+For more information on this, see the documentation for the USU AeroLab tool MachUpX [here](https://machupx.readthedocs.io/en/latest/creating_input_files.html#:~:text=%E2%80%9Ctwist%E2%80%9D%20%3A%20float%2C%20array,in%20radians.). Because of this, a linear distribution can be specified for sweep and dihedral though the method only works for constant sweep and dihedral angles. If linear distributions for sweep and/or dihedral are given, MMoIpy will determine requisite constant values for each discrete section of the component so the quarter-chord locations of each wing segment align.
 
 ## Diamond Airfoil Wing Component
 The Diamond airfoil wing component can be specified almost exactly as the symmetric airfoil wing component. The only difference is rather than specifying a `"thickness_distribution_coefficients"` list, you must specify a `"max_thickness_location"`, as:
@@ -135,10 +135,64 @@ The Diamond airfoil wing component can be specified almost exactly as the symmet
 | `"max_thickness_location"` | float | Max thickness location of the diamond airfoil in percent chord. | - | optional | 0.5 |
 
 ## Rotor
+A rotor component has an input format
+```json
+        "component_name" : {
+            ...general properties...,
+            "type" : "rotor",
+            "thickness_distribution_coefficients" : ...,
+            "number_of_blades" : ...,
+            "diameter_hub" : ...,
+            "diameter_rotor" : ...,
+            "rotation_rate" : ...,
+            "chord" : ...,
+            "thickness" : ...
+        }
+```
+with the following unique properties:
+| key | type | description | allowable values | required | default value |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| `"thickness_distribution_coefficients"` | string or list of floats | The five airfoil coefficients used to define the symmetric airfoil thickness distribution defined by Abbott and Von Doenhoff (*Theory of Wing Sections*, 1959). If "open_trailing_edge" specified, [2.969, -1.260, -3.516, 2.843, -1.015]. If "closed_trailing_edge" specified, [2.969, -1.260, -3.516, 2.843, -1.036]. If "closed_hunsaker" specified, [2.980, -1.320, -3.286, 2.441, -0.815]. | "open_trailing_edge", "closed_trailing_edge", "closed_hunsaker", or list of five floats | optional | "open_trailing_edge" |
+| `"number_of_blades"` | int | Number of blades of the rotor.  | whole number | optional | 2 |
+| `"diameter_hub"` | float | Diameter of the hub of the rotor. Note, this component does not have a hub cylinder, this value is merely used to specify the root location of the rotor blades..  | - | optional | 1.0 |
+| `"diameter_rotor"` | float | Diamter of the rotor blade tips.  | float | optional | 2.0 |
+| `"rotation_rate"` | float | Rotation rate of the rotor.  | float | optional | 0.0 |
+| `"chord"` | 2D list of floats | Chord of each rotor blade, specified at the root and the tip. | - | optional | [[0.0, 1.0], [1.0, 1.0]] |
+| `"thickness"` | 2D list of floats | Thickness in percent chord of each rotor blade, specified at the root and the tip. | must have zero and 1 in the first column. | optional | [[0.0, 0.12], [1.0, 0.12]] |
 
 ## Cylinder
+A cylinder component has an input format
+```json
+        "component_name" : {
+            ...general properties...,
+            "type" : "cylinder",
+            "length" : ...,
+            "radius" : ...,
+            "hollow_radius" : ...
+        }
+```
+with the following unique properties:
+| key | type | description | allowable values | required | default value |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| `"length"` | float | The length of the cylinder. Note, the cylinder is aligned so the length is in the *x*-direction before orientation changes. | - | optional | 1.0 |
+| `"radius"` | float | The outer radius of the cylinder. | - | optional | 1.0 |
+| `"hollow_radius"` | float | The inner radius of the cylinder. | - | optional | 0.0 |
 
 ## Sphere
+A sphere component has an input format
+```json
+        "component_name" : {
+            ...general properties...,
+            "type" : "sphere",
+            "radius" : ...,
+            "hollow_radius" : ...
+        }
+```
+with the following unique properties:
+| key | type | description | allowable values | required | default value |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| `"radius"` | float | The outer radius of the sphere. | - | optional | 1.0 |
+| `"hollow_radius"` | float | The inner radius of the sphere. | - | optional | 0.0 |
 
 ## Cuboid
 
