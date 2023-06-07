@@ -1,2 +1,0 @@
-# Input File
-## JSON Format
