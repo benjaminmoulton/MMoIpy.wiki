@@ -49,7 +49,39 @@ A JSON file format is used for the input structure. The input structure can be r
 ```
 
 ## General Format
-As shown above, the 
+As shown above, each component in the input file has a format
+```json
+        "component_name" : {
+            "ID" : ...,
+            "type" : ...,
+            "connect_to" : {
+                "ID" : ...,
+                "location" : ...,
+                "dx" :  ...,
+                "dy" :  ...,
+                "dz" :  ...,
+                "y_offset" :  ...
+            },
+            ...
+        }
+```
+Descriptions for these general parameters are given below:
+| key | type | description | allowable values | required | default value |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| `"component_name"` | string | Unique name for the component. Used in reporting to the screen. | - | required | - |
+| `"ID"` | int | Unique id number for the part. Used to reference components to each other | >=1 | required | none |
+| `"type"` | string | The component type. Used to determine which set of equations to use. | "symmetric_airfoil", "diamond_airfoil", "rotor", "cylinder", "sphere", "cuboid" | required | none |
+| `"connect_to"` | dict | Dictionary of connection parameters. | - | optional | empty |
+
+with `"connect_to"` parameters:
+| key | type | description | allowable values | required | default value |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| `"ID"` | int | ID number of the component to which the part should be connected. | >=0 | optional | 0 |
+| `"location"` | string | Location to which to connect to part specified from `"ID"`. Note, specified part location only applies to wing components, all other components "tip" = "root". | "tip", "root" | optional | "tip" |
+| `"dx"` | float | Shifting positional value for the component coordinate frame origin with respect to the system coordinate frame in the *x*-direction. Positive is forward. | float | optional | 0.0 |
+| `"dy"` | float | Shifting positional value for the component coordinate frame origin with respect to the system coordinate frame in the *y*-direction. Positive is to the right. | float | optional | 0.0 |
+| `"dz"` | float | Shifting positional value for the component coordinate frame origin with respect to the system coordinate frame in the *z*-direction. Positive is downward. | float | optional | 0.0 |
+| `"y_offset"` | float | A displacement between the root of each wing from the origin. Only used for wing components. Where only one side of the wing is specified, treated as an addition to the `"dy"` input. | float | optional | 0.0 |
 
 ### Units
 
@@ -72,4 +104,4 @@ or
     }
 }
 ```
-If both 'mass` and `density` are given. Note, we do not generally recommend this application of mass or density as it overrides any mass or density properties given for individual components.
+If both `"mass"` and `"density"` are given, as noted above, . Note, we do not generally recommend this application of mass or density as it overrides any mass or density properties given for individual components.
