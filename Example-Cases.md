@@ -1,2 +1,2 @@
 # Example Cases
-For example cases, see the files in the `test` subfolder in the code directory.
+For example cases, see the `example.py` file in the `examples` subfolder in the code directory.
