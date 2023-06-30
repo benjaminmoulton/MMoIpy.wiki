@@ -195,21 +195,32 @@ with the following unique properties:
 ## Half-Cylinder
 The half-cylinder component can be specified exactly as the cylinder component. The only difference is rather than specifying the type as `"type" : "cylinder"`, you must specify the type as `"type" : "half_cylinder"`. The half-cylinder is the part of the cylinder that lies in the +*y*-region. The orientation can be specified to rotate it to a desired orientation.
 
-## Sphere
-A sphere component has an input format
+## Ellipsoid
+An ellipsoid component has an input format
 ```json
         "component_name" : {
             ...general properties...,
             "type" : "sphere",
-            "radius" : ...,
-            "hollow_radius" : ...
+            "outer_semi_x_axis" : ...,
+            "outer_semi_y_axis" : ...,
+            "outer_semi_z_axis" : ...,
+            "inner_semi_x_axis" : ...,
+            "inner_semi_y_axis" : ...,
+            "inner_semi_z_axis" : ...
         }
 ```
 with the following unique properties:
 | key | type | description | allowable values | required | default value |
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| `"radius"` | float | The outer radius of the sphere. | - | optional | 1.0 |
-| `"hollow_radius"` | float | The inner radius of the sphere. | - | optional | 0.0 |
+| `"outer_semi_x_axis"` | float | The outer semi-*x*-axis of the ellipsoid. | - | optional | 1.0 |
+| `"outer_semi_y_axis"` | float | The outer semi-*y*-axis of the ellipsoid. | - | optional | `"outer_semi_x_axis"` |
+| `"outer_semi_z_axis"` | float | The outer semi-*z*-axis of the ellipsoid. | - | optional | `"outer_semi_y_axis"` |
+| `"inner_semi_x_axis"` | float | The inner semi-*x*-axis of the ellipsoid. | - | optional | 0.0 |
+| `"inner_semi_y_axis"` | float | The inner semi-*y*-axis of the ellipsoid. | - | optional | `"inner_semi_x_axis"` |
+| `"inner_semi_z_axis"` | float | The inner semi-*z*-axis of the ellipsoid. | - | optional | `"inner_semi_y_axis"` |
+
+## Half-Ellipsoid
+The half-ellipsoid component can be specified exactly as the ellipsoid component. The only difference is rather than specifying the type as `"type" : "ellipsoid"`, you must specify the type as `"type" : "half_ellipsoid"`. The half-ellipsoid is the part of the ellipsoid that lies in the +*x*-region. The orientation can be specified to rotate it to a desired orientation.
 
 ## Cuboid
 A cuboid component has an input format
