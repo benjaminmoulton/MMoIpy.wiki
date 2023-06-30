@@ -16,7 +16,9 @@
 
 >[Half-Cylinder](https://github.com/benjaminmoulton/MMoIpy/wiki/Input-File-Format#half-cylinder)
 
->[Sphere](https://github.com/benjaminmoulton/MMoIpy/wiki/Input-File-Format#sphere)
+>[Ellipsoid](https://github.com/benjaminmoulton/MMoIpy/wiki/Input-File-Format#ellipsoid)
+
+>[Half-Ellipsoid](https://github.com/benjaminmoulton/MMoIpy/wiki/Input-File-Format#half-ellipsoid)
 
 >[Cuboid](https://github.com/benjaminmoulton/MMoIpy/wiki/Input-File-Format#cuboid)
 
