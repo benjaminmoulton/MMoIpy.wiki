@@ -90,7 +90,11 @@ with `"connect_to"` parameters:
 | `"y_offset"` | float | A displacement between the root of each wing from the origin. Only used for wing components. Where only one side of the wing is specified, treated as an addition to the `"dy"` input. | float | optional | 0.0 |
 
 ## Symmetric Airfoil Wing Component
-A symmetric airfoil wing component has an input format
+A symmetric airfoil wing component is visualized as
+
+![](https://github.com/benjaminmoulton/MMoIpy/blob/main/docs/wing.png) 
+
+and has an input format
 ```json
         "component_name" : {
             ...general properties...,
@@ -131,13 +135,21 @@ Those properties that can be specified as a float or a 2D list of floats may be 
 For more information on this, see the documentation for the USU AeroLab tool MachUpX [here](https://machupx.readthedocs.io/en/latest/creating_input_files.html#:~:text=%E2%80%9Ctwist%E2%80%9D%20%3A%20float%2C%20array,in%20radians.). Because of this, a linear distribution can be specified for sweep and dihedral though the method only works for constant sweep and dihedral angles. If linear distributions for sweep and/or dihedral are given, MMoIpy will determine requisite constant values for each discrete section of the component so the quarter-chord locations of each wing segment align.
 
 ## Diamond Airfoil Wing Component
-The diamond airfoil wing component can be specified almost exactly as the symmetric airfoil wing component. The only difference is rather than specifying a `"thickness_distribution_coefficients"` list, you must specify a `"max_thickness_location"`, as:
+The diamond airfoil wing component is visualized as
+
+![](https://github.com/benjaminmoulton/MMoIpy/blob/main/docs/diamond_wing.png) 
+
+and can be specified almost exactly as the symmetric airfoil wing component. The only difference is rather than specifying a `"thickness_distribution_coefficients"` list, you must specify a `"max_thickness_location"`, as:
 | key | type | description | allowable values | required | default value |
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | `"max_thickness_location"` | float | Max thickness location of the diamond airfoil in percent chord. | - | optional | 0.5 |
 
 ## Rotor
-A rotor component has an input format
+A rotor component is visualized as
+
+![](https://github.com/benjaminmoulton/MMoIpy/blob/main/docs/propeller.png) 
+
+and has an input format
 ```json
         "component_name" : {
             ...general properties...,
@@ -163,7 +175,11 @@ with the following unique properties:
 | `"thickness"` | 2D list of floats | Thickness in percent chord of each rotor blade, specified at the root and the tip. | must have zero and 1 in the first column. | optional | [[0.0, 0.12], [1.0, 0.12]] |
 
 ## Cylinder
-A cylinder component has an input format
+A cylinder component is visualized as
+
+![](https://github.com/benjaminmoulton/MMoIpy/blob/main/docs/cylinder.png) 
+
+and has an input format
 ```json
         "component_name" : {
             ...general properties...,
@@ -193,10 +209,18 @@ with the following unique properties:
 | `"top_inner_semi_z_axis"` | float | The inner semi-*z*-axis of the ellipse that forms the top of the cylinder. | - | optional | `"top_inner_semi_y_axis"` |
 
 ## Half-Cylinder
-The half-cylinder component can be specified exactly as the cylinder component. The only difference is rather than specifying the type as `"type" : "cylinder"`, you must specify the type as `"type" : "half_cylinder"`. The half-cylinder is the part of the cylinder that lies in the +*y*-region. The orientation can be specified to rotate it to a desired orientation.
+The half-cylinder component is visualized as
+
+![](https://github.com/benjaminmoulton/MMoIpy/blob/main/docs/half_cylinder.png) 
+
+and can be specified exactly as the cylinder component. The only difference is rather than specifying the type as `"type" : "cylinder"`, you must specify the type as `"type" : "half_cylinder"`. The half-cylinder is the part of the cylinder that lies in the +*y*-region. The orientation can be specified to rotate it to a desired orientation.
 
 ## Ellipsoid
-An ellipsoid component has an input format
+An ellipsoid component is visualized as
+
+![](https://github.com/benjaminmoulton/MMoIpy/blob/main/docs/ellipsoid.png) 
+
+and has an input format
 ```json
         "component_name" : {
             ...general properties...,
@@ -220,10 +244,18 @@ with the following unique properties:
 | `"inner_semi_z_axis"` | float | The inner semi-*z*-axis of the ellipsoid. | - | optional | `"inner_semi_y_axis"` |
 
 ## Half-Ellipsoid
-The half-ellipsoid component can be specified exactly as the ellipsoid component. The only difference is rather than specifying the type as `"type" : "ellipsoid"`, you must specify the type as `"type" : "half_ellipsoid"`. The half-ellipsoid is the part of the ellipsoid that lies in the +*x*-region. The orientation can be specified to rotate it to a desired orientation.
+The half-ellipsoid component is visualized as
+
+![](https://github.com/benjaminmoulton/MMoIpy/blob/main/docs/half_ellipsoid.png) 
+
+and can be specified exactly as the ellipsoid component. The only difference is rather than specifying the type as `"type" : "ellipsoid"`, you must specify the type as `"type" : "half_ellipsoid"`. The half-ellipsoid is the part of the ellipsoid that lies in the +*x*-region. The orientation can be specified to rotate it to a desired orientation.
 
 ## Cuboid
-A cuboid component has an input format
+A cuboid component is visualized as
+
+![](https://github.com/benjaminmoulton/MMoIpy/blob/main/docs/cuboid.png) 
+
+and has an input format
 ```json
         "component_name" : {
             ...general properties...,
