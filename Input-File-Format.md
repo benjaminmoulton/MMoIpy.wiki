@@ -131,7 +131,7 @@ Those properties that can be specified as a float or a 2D list of floats may be 
 For more information on this, see the documentation for the USU AeroLab tool MachUpX [here](https://machupx.readthedocs.io/en/latest/creating_input_files.html#:~:text=%E2%80%9Ctwist%E2%80%9D%20%3A%20float%2C%20array,in%20radians.). Because of this, a linear distribution can be specified for sweep and dihedral though the method only works for constant sweep and dihedral angles. If linear distributions for sweep and/or dihedral are given, MMoIpy will determine requisite constant values for each discrete section of the component so the quarter-chord locations of each wing segment align.
 
 ## Diamond Airfoil Wing Component
-The Diamond airfoil wing component can be specified almost exactly as the symmetric airfoil wing component. The only difference is rather than specifying a `"thickness_distribution_coefficients"` list, you must specify a `"max_thickness_location"`, as:
+The diamond airfoil wing component can be specified almost exactly as the symmetric airfoil wing component. The only difference is rather than specifying a `"thickness_distribution_coefficients"` list, you must specify a `"max_thickness_location"`, as:
 | key | type | description | allowable values | required | default value |
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | `"max_thickness_location"` | float | Max thickness location of the diamond airfoil in percent chord. | - | optional | 0.5 |
@@ -191,6 +191,9 @@ with the following unique properties:
 | `"top_outer_semi_z_axis"` | float | The outer semi-*z*-axis of the ellipse that forms the top of the cylinder. | - | optional | `"top_outer_semi_y_axis"` |
 | `"top_inner_semi_y_axis"` | float | The inner semi-*y*-axis of the ellipse that forms the top of the cylinder. | - | optional | `"base_inner_semi_y_axis"` |
 | `"top_inner_semi_z_axis"` | float | The inner semi-*z*-axis of the ellipse that forms the top of the cylinder. | - | optional | `"top_inner_semi_y_axis"` |
+
+## Half-Cylinder
+The half-cylinder component can be specified exactly as the cylinder component. The only difference is rather than specifying the type as `"type" : "cylinder"`, you must specify the type as `"type" : "half_cylinder"`. The half-cylinder is the part of the cylinder that lies in the +*y*-region. The orientation can be specified to rotate it to a desired orientation.
 
 ## Sphere
 A sphere component has an input format
