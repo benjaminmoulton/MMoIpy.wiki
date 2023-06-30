@@ -1,5 +1,7 @@
 # Input File Format
 
+<!--- commented out --->
+
 ### Coordinate System
 The coordinate systems used in MMoIpy are the same as those used in [Moulton and Hunsaker](https://doi.org/10.2514/6.2023-2432). Generally, the aircraft coordinate frame is used, with the *x*-axis out the nose, the *y*-axis out the right wing, and the *z*-axis out the bottom. In the case of the cylinder and rotor the long axis is aligned with the *x*-axis. For more information, see Moulton and Hunsaker.
 
