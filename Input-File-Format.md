@@ -33,7 +33,7 @@ A JSON file format is used for the input structure. The input structure can be r
         },
         "sphere" : {
             "ID" : 2,
-            "type" : "sphere",
+            "type" : "ellipsoid",
             "connect_to" : {
                 "ID" : 1,
                 "location" : "root",
@@ -42,8 +42,8 @@ A JSON file format is used for the input structure. The input structure can be r
                 "dz" :  0.5
             },
             "mass" : 0.25,
-            "radius" : 0.12,
-            "hollow_radius" : 0.06
+            "outer_semi_x_axis" : 0.12,
+            "inner_semi_x_axis" : 0.06
         },
         ...
     }
@@ -169,16 +169,28 @@ A cylinder component has an input format
             ...general properties...,
             "type" : "cylinder",
             "length" : ...,
-            "radius" : ...,
-            "hollow_radius" : ...
+            "base_outer_semi_y_axis" : ...,
+            "base_outer_semi_z_axis" : ...,
+            "base_inner_semi_y_axis" : ...,
+            "base_inner_semi_z_axis" : ...,
+            "top_outer_semi_y_axis" : ...,
+            "top_outer_semi_z_axis" : ...,
+            "top_inner_semi_y_axis" : ...,
+            "top_inner_semi_z_axis" : ...
         }
 ```
 with the following unique properties:
 | key | type | description | allowable values | required | default value |
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | `"length"` | float | The length of the cylinder. Note, the cylinder is aligned so the length is in the *x*-direction before orientation changes. | - | optional | 1.0 |
-| `"radius"` | float | The outer radius of the cylinder. | - | optional | 1.0 |
-| `"hollow_radius"` | float | The inner radius of the cylinder. | - | optional | 0.0 |
+| `"base_outer_semi_y_axis"` | float | The outer semi-*y*-axis of the ellipse that forms the base of the cylinder. | - | optional | 1.0 |
+| `"base_outer_semi_z_axis"` | float | The outer semi-*z*-axis of the ellipse that forms the base of the cylinder. | - | optional | `"base_outer_semi_y_axis"` |
+| `"base_inner_semi_y_axis"` | float | The inner semi-*y*-axis of the ellipse that forms the base of the cylinder. | - | optional | 0.0 |
+| `"base_inner_semi_z_axis"` | float | The inner semi-*z*-axis of the ellipse that forms the base of the cylinder. | - | optional | `"base_inner_semi_y_axis"` |
+| `"top_outer_semi_y_axis"` | float | The outer semi-*y*-axis of the ellipse that forms the top of the cylinder. | - | optional | `"base_outer_semi_y_axis"` |
+| `"top_outer_semi_z_axis"` | float | The outer semi-*z*-axis of the ellipse that forms the top of the cylinder. | - | optional | `"top_outer_semi_y_axis"` |
+| `"top_inner_semi_y_axis"` | float | The inner semi-*y*-axis of the ellipse that forms the top of the cylinder. | - | optional | `"base_inner_semi_y_axis"` |
+| `"top_inner_semi_z_axis"` | float | The inner semi-*z*-axis of the ellipse that forms the top of the cylinder. | - | optional | `"top_inner_semi_y_axis"` |
 
 ## Sphere
 A sphere component has an input format
