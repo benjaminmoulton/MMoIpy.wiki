@@ -92,7 +92,7 @@ with `"connect_to"` parameters:
 ## Symmetric Airfoil Wing Component
 A symmetric airfoil wing component is visualized as
 
-![](https://github.com/benjaminmoulton/MMoIpy/blob/main/docs/wing.png) 
+![Symmetric Airfoil Wing](https://github.com/benjaminmoulton/MMoIpy/blob/main/docs/wing.png) 
 
 and has an input format
 ```json
